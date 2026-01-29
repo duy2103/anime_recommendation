@@ -1,0 +1,22 @@
+{
+  "name": "crown-content-bot",
+  "version": "1.0.0",
+  "description": "Slack bot that suggests LinkedIn and X post ideas from founder conversations",
+  "main": "src/index.js",
+  "type": "module",
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "node --watch src/index.js",
+    "db:init": "node src/database/init.js"
+  },
+  "keywords": ["slack", "content", "ai"],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "@slack/bolt": "^3.17.1",
+    "@slack/web-api": "^7.0.2",
+    "openai": "^4.28.0",
+    "dotenv": "^16.4.1",
+    "better-sqlite3": "^9.4.3"
+  }
+}

@@ -1,0 +1,27 @@
+# fly.toml - Fly.io deployment configuration
+
+app = "crown-content-bot"
+primary_region = "sjc"
+
+[build]
+  dockerfile = "Dockerfile"
+
+[env]
+  DATABASE_PATH = "/data/bot.db"
+  LOG_LEVEL = "info"
+
+[mounts]
+  source = "bot_data"
+  destination = "/data"
+
+[[services]]
+  internal_port = 8080
+  protocol = "tcp"
+
+  [[services.ports]]
+    port = 80
+    handlers = ["http"]
+
+  [[services.ports]]
+    port = 443
+    handlers = ["tls", "http"]
